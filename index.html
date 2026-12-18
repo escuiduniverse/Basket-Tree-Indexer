@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Basket Tree Index</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      font-size: 16px;
+    }
+
+    /* Base list styling */
+    ul.tree, ul.tree ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Indentation for nested items */
+    ul.tree ul {
+      margin-left: 10px;
+      padding-left: 25px;
+      border-left: 2px solid #555; /* Vertical tree line */
+    }
+
+    ul.tree li {
+      position: relative;
+      padding: 6px 0;
+    }
+
+    /* Horizontal dashed/solid connector line */
+    ul.tree ul li::before {
+      content: "";
+      position: absolute;
+      top: 17px;
+      left: -25px;
+      width: 20px;
+      height: 2px;
+      background-color: #555;
+    }
+
+    /* Remove the bottom half of the vertical line after the last item */
+    ul.tree ul li:last-child::after {
+      content: "";
+      position: absolute;
+      top: 19px;
+      left: -27px;
+      bottom: 0;
+      width: 4px;
+      background-color: #fff; /* Matches page background */
+    }
+
+    /* Style the clickable folder button */
+    summary {
+      cursor: pointer;
+      list-style: none; /* Hides the default arrow */
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      user-select: none;
+    }
+
+    /* Hides default arrow in Safari/Chrome */
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* The "+" button when closed */
+    summary::before {
+      content: "+";
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+      border: 1px solid #555;
+      background-color: #f4f4f4;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    /* Changes to "-" when opened */
+    details[open] > summary::before {
+      content: "-";
+    }
+
+    /* Remove connector line on nested folders so the + box sits cleanly */
+    ul.tree ul li:has(> details)::before {
+      width: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <ul class="tree">
+    <li>
+      <!-- Top-level Folder (add 'open' to start expanded) -->
+      <details open>
+        <summary>BASKET</summary>
+        <ul>
+          <li>Apples</li>
+          <li>Bananas</li>
+          <li>Oranges</li>
+          <li>
+            <!-- Nested Folder -->
+            <details>
+              <summary>Container</summary>
+              <ul>
+                <li>Knife</li>
+                <li>Spoon</li>
+                <li>Fork</li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
+
+</body>
+</html>
